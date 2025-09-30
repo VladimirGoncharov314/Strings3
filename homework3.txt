@@ -1,0 +1,40 @@
+# Homework 3: Strings / VLADIMIR GONCHAROV / (CISS-109-01)
+username = input("ENTER USERNAME: ") # username request
+
+# CHECK USERNAME
+if len(username) < 3 or len(username) > 16: # MUST BE BETWEEN 3 AND 16 CHRTS
+    print("INVALID USERNAME!!!")
+else:
+    valid_user = True
+    for ch in username:
+        if not (('a' <= ch <= 'z') or ('A' <= ch <= 'Z') or ('0' <= ch <= '9')): # I CHECK that there are only ltrs and nmbrs
+            valid_user = False
+            break
+
+    if not valid_user:
+        print("INVALD USERNAME!")
+    else:
+        #REQUEST PASS
+        password = input("ENTER PASSWORD: ")
+
+        # CHECKING THE LENGTH AND NOT SAME WITH USERNAME
+        if len(password) < 8 or username in password:
+            print("INVALID PASSWORD!!!")
+            print("BAD TRY, HACKER!")
+        else:
+            has_letter = False
+            has_digit = False # put flags
+            has_special = False
+            
+            for ch in password:
+                if ('a' <= ch <= 'z') or ('A' <= ch <= 'Z'): # CHECK EVERY SYMBOL
+                    has_letter = True
+                elif '0' <= ch <= '9':
+                    has_digit = True
+                else:
+                    has_special = True
+            #FINAL CHECK
+            if has_letter and has_digit and has_special:
+                print("PASSWORD IS VALID")
+            else:
+                print("INVALID PASSWORD!!!")
